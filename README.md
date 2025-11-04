@@ -1,1 +1,45 @@
-# dl-genai-project-25-t3
+# DL & GenAI Project - Multi-Label Emotion Classification
+
+**IITM Course Project**
+
+## Overview
+
+This project tackles multi-label emotion classification on short English text entries. The goal is to predict the presence of five emotions: **Anger**, **Fear**, **Joy**, **Sadness**, and **Surprise**.
+
+Each label is binary (1 = present, 0 = absent), and texts may express multiple emotions simultaneously. Submissions are evaluated using **Macro F1-score**.
+
+## Progress
+
+### ✅ EDA & Baseline Complete
+
+Exploratory Data Analysis and a rule-based baseline model have been implemented in [`dl-23f2000466-notebook-t3-eda-baseline.ipynb`](dl-23f2000466-notebook-t3-eda-baseline.ipynb).
+
+#### Key Findings:
+- **Label Distribution**: Analyzed frequency of each emotion in the training set
+- **Multi-label Nature**: Most samples contain 1-2 emotions
+- **Text Length**: Examined word count distribution to inform tokenization strategies
+
+#### Baseline Model:
+- Simple keyword-matching approach for each emotion
+- Generates predictions based on presence of emotion-related keywords
+- Serves as a reference point for future model improvements
+
+#### Logging:
+- All visualizations and artifacts tracked via **Weights & Biases**
+
+## Dataset
+
+| File | Description |
+|------|-------------|
+| `train.csv` | Training data with text and emotion labels |
+| `test.csv` | Test data (text only) |
+| `sample_submission.csv` | Required submission format |
+
+## All Tasks
+- [x] Exploratory Data Analysis (EDA) 
+- [x] Baseline Model Implementation
+- [ ] Implement classical machine learning models (Logistic Regression, Naive Bayes, SVM)
+- [ ] Develop a neural network model from scratch
+- [ ] Develop LSTM and GRU based models 
+- [ ] Finetuning transformer-based models (BERT, RoBERTa)
+- [ ] Final Submission and Report
