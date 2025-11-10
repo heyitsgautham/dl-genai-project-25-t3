@@ -27,6 +27,26 @@ Exploratory Data Analysis and a rule-based baseline model have been implemented 
 #### Logging:
 - All visualizations and artifacts tracked via **Weights & Biases**
 
+### ✅ Classical ML Models Complete
+
+Classical machine learning baselines have been implemented in [`dl-23f2000466-notebook-t3-classicalml.ipynb`](dl-23f2000466-notebook-t3-classicalml.ipynb).
+
+#### Models Trained:
+- **Logistic Regression**: Strong baseline with L2 regularization
+- **Naive Bayes**: Multinomial NB on TF-IDF features
+- **Linear SVM**: LinearSVC wrapped in One-vs-Rest classifier
+
+#### Features:
+- TF-IDF vectorization with bigrams (max 50,000 features)
+- One-vs-Rest strategy for multi-label classification
+- 80/20 train/validation split for offline evaluation
+- Macro F1-score computed for each model
+
+#### Results:
+- All three models evaluated on validation set
+- Best performing model selected for test set predictions
+- Metrics and submission logged to **Weights & Biases**
+
 ## Dataset
 
 | File | Description |
@@ -38,7 +58,7 @@ Exploratory Data Analysis and a rule-based baseline model have been implemented 
 ## All Tasks
 - [x] Exploratory Data Analysis (EDA) 
 - [x] Baseline Model Implementation
-- [ ] Implement classical machine learning models (Logistic Regression, Naive Bayes, SVM)
+- [x] Implement classical machine learning models (Logistic Regression, Naive Bayes, SVM)
 - [ ] Develop a neural network model from scratch
 - [ ] Develop LSTM and GRU based models 
 - [ ] Finetuning transformer-based models (BERT, RoBERTa)
