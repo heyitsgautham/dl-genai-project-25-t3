@@ -47,6 +47,29 @@ Classical machine learning baselines have been implemented in [`dl-23f2000466-no
 - Best performing model selected for test set predictions
 - Metrics and submission logged to **Weights & Biases**
 
+### ✅ Neural Network Model Complete
+
+A simple neural network built from scratch has been implemented in [`dl-23f2000466-notebook-t3-neuralnetwork.ipynb`](dl-23f2000466-notebook-t3-neuralnetwork.ipynb).
+
+#### Architecture:
+- **Embedding Layer**: Word-level embeddings (128 dimensions)
+- **Global Average Pooling**: Over sequence length
+- **Fully Connected Layer**: 256 hidden units with ReLU activation
+- **Dropout**: 0.3 for regularization
+- **Output Layer**: 5 logits (one per emotion)
+
+#### Features:
+- Word-level vocabulary (30,000 tokens, min frequency 2)
+- Custom PyTorch Dataset and DataLoader
+- BCEWithLogitsLoss for multi-label classification
+- AdamW optimizer with learning rate 1e-3
+- Per-label threshold tuning for optimal F1
+
+#### Training:
+- 12 epochs with early stopping based on validation macro F1
+- Best model checkpoint saved
+- All metrics logged to **Weights & Biases**
+
 ## Dataset
 
 | File | Description |
@@ -59,7 +82,7 @@ Classical machine learning baselines have been implemented in [`dl-23f2000466-no
 - [x] Exploratory Data Analysis (EDA) 
 - [x] Baseline Model Implementation
 - [x] Implement classical machine learning models (Logistic Regression, Naive Bayes, SVM)
-- [ ] Develop a neural network model from scratch
+- [x] Develop a neural network model from scratch
 - [ ] Develop LSTM and GRU based models 
 - [ ] Finetuning transformer-based models (BERT, RoBERTa)
 - [ ] Final Submission and Report
