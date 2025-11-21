@@ -70,6 +70,33 @@ A simple neural network built from scratch has been implemented in [`dl-23f20004
 - Best model checkpoint saved
 - All metrics logged to **Weights & Biases**
 
+### ✅ Sequential Models (LSTM/GRU) Complete
+
+Sequential models have been implemented in [`dl-23f2000466-notebook-t3-seq-model.ipynb`](dl-23f2000466-notebook-t3-seq-model.ipynb).
+
+#### Models Trained:
+- **Baseline BiGRU**: Bidirectional GRU with average pooling
+- **CNN + BiGRU + Attention**: Advanced hybrid architecture combining:
+  - CNN branch for local n-gram patterns (kernel sizes 2, 3, 4)
+  - BiGRU branch for long-range sequence context
+  - Self-attention mechanism to focus on emotionally salient tokens
+
+#### Architecture Details:
+- **Embedding**: 200 dimensions
+- **Hidden Size**: 384 units (bidirectional)
+- **Max Sequence Length**: 120 tokens
+- **Dropout**: 0.3 for regularization
+
+#### Training:
+- 20 epochs with CosineAnnealingLR scheduler
+- Gradient clipping (max norm 1.0) for stability
+- AdamW optimizer with learning rate 1e-3
+- Per-label threshold tuning for optimal F1
+- Best model selected based on validation macro F1
+
+#### Logging:
+- All metrics and checkpoints logged to **Weights & Biases**
+
 ## Dataset
 
 | File | Description |
@@ -83,6 +110,6 @@ A simple neural network built from scratch has been implemented in [`dl-23f20004
 - [x] Baseline Model Implementation
 - [x] Implement classical machine learning models (Logistic Regression, Naive Bayes, SVM)
 - [x] Develop a neural network model from scratch
-- [ ] Develop LSTM and GRU based models 
+- [x] Develop LSTM and GRU based models 
 - [ ] Finetuning transformer-based models (BERT, RoBERTa)
 - [ ] Final Submission and Report
