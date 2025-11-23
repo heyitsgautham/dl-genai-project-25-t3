@@ -97,6 +97,37 @@ Sequential models have been implemented in [`dl-23f2000466-notebook-t3-seq-model
 #### Logging:
 - All metrics and checkpoints logged to **Weights & Biases**
 
+### ✅ Transformer Ensemble Models Complete
+
+Transformer-based ensemble models have been implemented across two notebooks:
+- Training: [`ensemble-model-create.ipynb`](ensemble-model-create.ipynb)
+- Inference: [`ensemble-model-sub.ipynb`](ensemble-model-sub.ipynb)
+
+#### Models Fine-tuned:
+- **DeBERTa-v3-small**: `microsoft/deberta-v3-small`
+- **RoBERTa-base**: `roberta-base`
+
+#### Training Strategy:
+- 2-fold Stratified K-Fold cross-validation
+- 4 epochs per fold with linear warmup scheduler
+- Gradient accumulation (4 steps) for effective batch size
+- Mixed precision (FP16) training for efficiency
+- AdamW optimizer with learning rate 2e-5
+
+#### Ensemble Approach:
+- Logits averaged across all model-fold combinations
+- Per-label threshold tuning on validation predictions
+- Final predictions generated using optimized thresholds
+
+#### Inference:
+- Models loaded from saved checkpoints
+- Ensemble averaging of predictions from RoBERTa folds
+- Thresholds calibrated on combined validation set
+
+#### Logging:
+- All training metrics logged to **Weights & Biases**
+- Model checkpoints saved in SafeTensors format
+
 ## Dataset
 
 | File | Description |
@@ -111,5 +142,5 @@ Sequential models have been implemented in [`dl-23f2000466-notebook-t3-seq-model
 - [x] Implement classical machine learning models (Logistic Regression, Naive Bayes, SVM)
 - [x] Develop a neural network model from scratch
 - [x] Develop LSTM and GRU based models 
-- [ ] Finetuning transformer-based models (BERT, RoBERTa)
+- [x] Finetuning transformer-based models (BERT, RoBERTa)
 - [ ] Final Submission and Report
