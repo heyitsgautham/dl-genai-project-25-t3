@@ -99,36 +99,47 @@ Sequential models have been implemented in [`dl-23f2000466-notebook-t3-seq-model
 
 ### ✅ Transformer Ensemble Models Complete
 
-Transformer-based ensemble models have been implemented across two sets of notebooks:
+Transformer-based ensemble models have been implemented across multiple notebooks:
 
-**2-Fold Ensemble:**
+**2-Fold Ensemble (Base Models):**
 - Training: [`ensemble-model-create.ipynb`](ensemble-model-create.ipynb)
 - Inference: [`ensemble-model-sub.ipynb`](ensemble-model-sub.ipynb)
 
-**5-Fold Ensemble (Improved):**
+**5-Fold Ensemble (Base Models):**
 - Training: [`small-ensemble-train-2mod-5folds.ipynb`](small-ensemble-train-2mod-5folds.ipynb)
 - Inference: [`small-ensemble-sub-2mod-5folds.ipynb`](small-ensemble-sub-2mod-5folds.ipynb)
 
+**5-Fold Ensemble (Large Models - Best Performance):**
+- Training: [`dl-23f2000466-notebook-t3-large-ensemble-train-ber.ipynb`](dl-23f2000466-notebook-t3-large-ensemble-train-ber.ipynb)
+- Inference: [`dl-23f2000466-notebook-t3-bert-ensemble-large-sub.ipynb`](dl-23f2000466-notebook-t3-bert-ensemble-large-sub.ipynb)
+
 #### Models Fine-tuned:
+
+**Base Models:**
 - **DeBERTa-v3-small**: `microsoft/deberta-v3-small`
 - **RoBERTa-base**: `roberta-base`
 
-#### Training Strategy (5-Fold):
+**Large Models:**
+- **DeBERTa-v3-large**: `microsoft/deberta-v3-large`
+- **RoBERTa-large**: `roberta-large`
+
+#### Training Strategy (5-Fold Large):
 - 5-fold Stratified K-Fold cross-validation
 - 4 epochs per fold with linear warmup scheduler
-- Max sequence length: 200 tokens
-- Batch size: 16
+- Max sequence length: 160 tokens
+- Batch size: 4 with gradient accumulation (4 steps)
+- Mixed precision (AMP) training for efficiency
 - AdamW optimizer with learning rate 2e-5
 
-#### Ensemble Approach:
-- 10 models total (2 architectures × 5 folds)
-- Logits averaged across all model-fold combinations
+#### Ensemble Approach (Large Models):
+- 10 models total (2 large architectures × 5 folds)
+- Weighted ensemble with optimized alpha (DeBERTa vs RoBERTa)
 - Per-label threshold tuning on validation predictions
-- Final predictions generated using optimized thresholds
+- Ensemble configuration saved to `ensemble_config.json`
 
 #### Inference:
 - All 10 model checkpoints loaded for ensemble prediction
-- Logits averaged and converted to probabilities via sigmoid
+- Weighted logits averaging based on optimized alpha
 - Thresholds calibrated on combined validation set
 
 #### Logging:
