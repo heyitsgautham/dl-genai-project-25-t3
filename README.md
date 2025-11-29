@@ -146,6 +146,32 @@ Transformer-based ensemble models have been implemented across multiple notebook
 - All training metrics logged to **Weights & Biases**
 - Model checkpoints saved for each fold
 
+### ✅ Knowledge Distillation & Deployment Complete
+
+A distilled student model has been trained and deployed to Hugging Face Hub in [`hf-deploy.ipynb`](hf-deploy.ipynb).
+
+#### Knowledge Distillation:
+- **Teacher Models**: 10 large ensemble models (DeBERTa-v3-large + RoBERTa-large × 5 folds)
+- **Student Model**: `microsoft/deberta-v3-base`
+- Soft label distillation from averaged teacher predictions
+- Combined loss: 70% soft (MSE) + 30% hard (BCE)
+
+#### Training Configuration:
+- 3 epochs with linear warmup scheduler
+- Max sequence length: 200 tokens
+- Batch size: 16
+- AdamW optimizer with learning rate 2e-5
+- 10% validation split
+
+#### Deployment:
+- Model uploaded to Hugging Face Hub: [`heyitsgautham/emotion-ensemble-distilled`](https://huggingface.co/heyitsgautham/emotion-ensemble-distilled)
+- Per-label threshold tuning saved to `student_thresholds.json`
+- Ready for inference via Hugging Face Transformers
+
+#### Logging:
+- All training metrics logged to **Weights & Biases**
+- Best model checkpoint saved based on validation macro F1
+
 ## Dataset
 
 | File | Description |
