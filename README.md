@@ -49,7 +49,7 @@ Classical machine learning baselines have been implemented in [`dl-23f2000466-no
 
 ### ✅ Neural Network Model Complete
 
-A simple neural network built from scratch has been implemented in [`dl-23f2000466-notebook-t3-neuralnetwork.ipynb`](dl-23f2000466-notebook-t3-neuralnetwork.ipynb).
+A simple neural network built from scratch has been implemented in [`dl-23f2000466-notebook-t3-neuralnetwork.ipynb`](notebooks/dl-23f2000466-notebook-t3-neuralnetwork.ipynb).
 
 #### Architecture:
 - **Embedding Layer**: Word-level embeddings (128 dimensions)
@@ -72,7 +72,7 @@ A simple neural network built from scratch has been implemented in [`dl-23f20004
 
 ### ✅ Sequential Models (LSTM/GRU) Complete
 
-Sequential models have been implemented in [`dl-23f2000466-notebook-t3-seq-model.ipynb`](dl-23f2000466-notebook-t3-seq-model.ipynb).
+Sequential models have been implemented in [`dl-23f2000466-notebook-t3-seq-model.ipynb`](notebooks/dl-23f2000466-notebook-t3-seq-model.ipynb).
 
 #### Models Trained:
 - **Baseline BiGRU**: Bidirectional GRU with average pooling
@@ -102,16 +102,16 @@ Sequential models have been implemented in [`dl-23f2000466-notebook-t3-seq-model
 Transformer-based ensemble models have been implemented across multiple notebooks:
 
 **2-Fold Ensemble (Base Models):**
-- Training: [`ensemble-model-create.ipynb`](ensemble-model-create.ipynb)
-- Inference: [`ensemble-model-sub.ipynb`](ensemble-model-sub.ipynb)
+- Training: [`ensemble-model-create.ipynb`](notebooks/ensemble-model-create.ipynb)
+- Inference: [`ensemble-model-sub.ipynb`](notebooks/ensemble-model-sub.ipynb)
 
 **5-Fold Ensemble (Base Models):**
-- Training: [`small-ensemble-train-2mod-5folds.ipynb`](small-ensemble-train-2mod-5folds.ipynb)
-- Inference: [`small-ensemble-sub-2mod-5folds.ipynb`](small-ensemble-sub-2mod-5folds.ipynb)
+- Training: [`small-ensemble-train-2mod-5folds.ipynb`](notebooks/small-ensemble-train-2mod-5folds.ipynb)
+- Inference: [`small-ensemble-sub-2mod-5folds.ipynb`](notebooks/small-ensemble-sub-2mod-5folds.ipynb)
 
 **5-Fold Ensemble (Large Models - Best Performance):**
-- Training: [`dl-23f2000466-notebook-t3-large-ensemble-train-ber.ipynb`](dl-23f2000466-notebook-t3-large-ensemble-train-ber.ipynb)
-- Inference: [`dl-23f2000466-notebook-t3-bert-ensemble-large-sub.ipynb`](dl-23f2000466-notebook-t3-bert-ensemble-large-sub.ipynb)
+- Training: [`dl-23f2000466-notebook-t3-large-ensemble-train-ber.ipynb`](notebooks/dl-23f2000466-notebook-t3-large-ensemble-train-ber.ipynb)
+- Inference: [`dl-23f2000466-notebook-t3-bert-ensemble-large-sub.ipynb`](notebooks/dl-23f2000466-notebook-t3-bert-ensemble-large-sub.ipynb)
 
 #### Models Fine-tuned:
 
@@ -148,7 +148,7 @@ Transformer-based ensemble models have been implemented across multiple notebook
 
 ### ✅ Knowledge Distillation & Deployment Complete
 
-A distilled student model has been trained and deployed to Hugging Face Hub in [`hf-deploy.ipynb`](hf-deploy.ipynb).
+A distilled student model has been trained and deployed to Hugging Face Hub in [`hf-deploy.ipynb`](notebooks/hf-deploy.ipynb).
 
 #### Knowledge Distillation:
 - **Teacher Models**: 10 large ensemble models (DeBERTa-v3-large + RoBERTa-large × 5 folds)
@@ -187,4 +187,4 @@ A distilled student model has been trained and deployed to Hugging Face Hub in [
 - [x] Develop a neural network model from scratch
 - [x] Develop LSTM and GRU based models 
 - [x] Finetuning transformer-based models (BERT, RoBERTa)
-- [ ] Final Submission and Report
+- [x] Final Submission and Report

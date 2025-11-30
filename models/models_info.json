@@ -1,0 +1,49 @@
+{
+  "project": "Multi-Label Emotion Classification (DL & GenAI Project)",
+  "author": "Gautham Krishna S (23f2000466)",
+  "models": {
+    "large_ensemble": {
+      "description": "10-model transformer ensemble (5× DeBERTa-v3-large + 5× RoBERTa-large)",
+      "folds": 5,
+      "components": [
+        "microsoft/deberta-v3-large (5 folds)",
+        "roberta-large (5 folds)"
+      ],
+      "size_gb": 15,
+      "storage": "Kaggle Datasets",
+      "performance": {
+        "validation_macro_f1": 0.8699,
+        "kaggle_lb": 0.89
+      },
+      "training_config": {
+        "epochs": 4,
+        "learning_rate": 2e-5,
+        "batch_size": 4,
+        "grad_accumulation_steps": 4,
+        "weight_decay": 0.01,
+        "max_length": 160,
+        "gpu": "Kaggle T4 x2",
+        "runtime": "3h 20m"
+      },
+      "notes": "This ensemble served as the teacher for knowledge distillation."
+    },
+    "distilled_student_model": {
+      "description": "DeBERTa-base student distilled from the 10-model large ensemble",
+      "huggingface_repo": "https://huggingface.co/heyitsgautham/emotion-ensemble-distilled",
+      "deployed_space": "https://huggingface.co/spaces/heyitsgautham/DL-GenAI-Proj-gradio",
+      "tokenizer": "microsoft/deberta-v3-base",
+      "size_mb": 780,
+      "performance": {
+        "validation_f1": 0.8139,
+        "threshold_tuned_f1": 0.827
+      },
+      "training_config": {
+        "epochs": 3,
+        "learning_rate": 2e-5,
+        "max_length": 200,
+        "batch_size": 16
+      },
+      "notes": "Optimized for deployment with minimal performance loss."
+    }
+  }
+}

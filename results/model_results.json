@@ -1,0 +1,46 @@
+{
+  "baseline": {
+    "validation_f1": 0.079,
+    "leaderboard": 0.079
+  },
+  "logistic_regression": {
+    "validation_f1": 0.3775
+  },
+  "naive_bayes": {
+    "validation_f1": 0.2598
+  },
+  "linear_svm": {
+    "validation_f1": 0.7443,
+    "leaderboard": 0.728
+  },
+  "ffnn": {
+    "validation_f1": 0.6258,
+    "leaderboard": 0.623
+  },
+  "gru": {
+    "validation_f1": 0.7072
+  },
+  "cnn_bigru_attention": {
+    "validation_f1": 0.7177,
+    "leaderboard": 0.710
+  },
+  "deberta_small": {
+    "leaderboard": 0.759
+  },
+  "ensemble_2fold": {
+    "validation_f1": 0.8375,
+    "leaderboard": 0.777
+  },
+  "ensemble_5fold": {
+    "validation_f1": 0.8121,
+    "leaderboard": 0.823
+  },
+  "ensemble_large_10model": {
+    "validation_f1": 0.8699,
+    "leaderboard": 0.89
+  },
+  "distilled_student": {
+    "validation_f1": 0.8139,
+    "threshold_tuned_f1": 0.827
+  }
+}
