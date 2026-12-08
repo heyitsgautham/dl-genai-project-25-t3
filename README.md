@@ -8,6 +8,37 @@ This project tackles multi-label emotion classification on short English text en
 
 Each label is binary (1 = present, 0 = absent), and texts may express multiple emotions simultaneously. Submissions are evaluated using **Macro F1-score**.
 
+## Results
+
+The best model is a 10-model ensemble of DeBERTa-v3-large and RoBERTa-large, 5 folds each.
+It scored 0.898 Macro F1 on the Kaggle private leaderboard, ranking 7th of about 200, and 0.89 on the public leaderboard, ranking 6th.
+Distillation shrank the 15 GB ensemble into a 780 MB DeBERTa-v3-base student that scores 0.827 Macro F1 after threshold tuning, about 4% below the ensemble.
+You can try the student in the [live demo](https://heyitsgautham-dl-genai-proj-gradio.hf.space/) or load it from [Hugging Face](https://huggingface.co/heyitsgautham/emotion-ensemble-distilled).
+
+| Model | Validation Macro F1 | Kaggle score |
+|---|---|---|
+| Keyword baseline | 0.079 | 0.079 |
+| Linear SVM on TF-IDF | 0.7443 | 0.728 |
+| CNN + BiGRU + attention | 0.7177 | 0.710 |
+| DeBERTa-v3-small | not recorded | 0.759 |
+| 2-fold ensemble | 0.8375 | 0.777 |
+| 5-fold small ensemble | 0.8121 | 0.823 |
+| 10-model large ensemble | 0.8699 | 0.89 public, 0.898 private |
+| Distilled student | 0.8139, or 0.827 after threshold tuning | no Kaggle score |
+
+Every model is scored on Macro F1 across the five labels, which is the competition metric.
+Checkpoints and per-label thresholds were chosen on validation Macro F1, with 5-fold cross-validation for the large ensemble.
+The full comparison is in [`results/readme.md`](results/readme.md) and the report, [`23f2000466_DG_T32025.pdf`](23f2000466_DG_T32025.pdf).
+
+### What I'd improve
+
+- Validation didn't always track the leaderboard.
+  The 5-fold ensemble scored 0.8121 on validation against the 2-fold one's 0.8375, yet 0.823 on Kaggle against 0.777.
+  I'd build a validation split that predicts the leaderboard better.
+- Joy and Surprise are the rarest labels, so I'd report per-label F1 and try a class-weighted loss for them.
+- The student gives up about 4% for a 20x smaller model.
+  I'd try to close that gap by distilling on more unlabeled text that the ensemble labels, or with a larger student.
+
 ## Progress
 
 ### ✅ EDA & Baseline Complete
